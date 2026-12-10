@@ -1,0 +1,41 @@
+[
+  {
+    "id": "00000000-0000-4000-8000-000000000023",
+    "input": {
+      "goalAmount": 100000,
+      "collectedAmount": 45000,
+      "startDate": "2026-12-01",
+      "endDate": "2026-12-31",
+      "today": "2026-12-10"
+    },
+    "result": {
+      "progressPercent": 45,
+      "daysLeft": 21,
+      "requiredDailyAmount": 2619.047619047619,
+      "status": "on track"
+    },
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "seeded": true,
+    "owner": {
+      "fullName": "Zhuman Mukhammed",
+      "studentId": "250485"
+    }
+  },
+  {
+    "id": "7e13eb07-6ba4-4187-9e05-5096d4a0d0cd",
+    "input": {
+      "goalAmount": 100000,
+      "collectedAmount": 0,
+      "startDate": "2026-02-10",
+      "endDate": "2027-10-12",
+      "today": "2026-12-12"
+    },
+    "result": {
+      "progressPercent": 0,
+      "daysLeft": 304,
+      "requiredDailyAmount": 328.94736842105266,
+      "status": "behind"
+    },
+    "createdAt": "2026-12-12T10:31:11.111Z"
+  }
+]
