@@ -57,7 +57,7 @@ Screenshots are stored in `screenshots/`:
 - `validation-400.png` — invalid form submission
 - `api-response.png` — JSON response for `/api/calculate` in a browser
 
-The API response screenshot was captured in Chrome because Postman is not installed in this environment. Replace it with a Postman capture if your instructor requires that specific client.
+The API response screenshot was captured in Chrome. Replace it with a Postman capture if your instructor requires that specific client.
 
 ### Form
 
