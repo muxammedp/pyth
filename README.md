@@ -36,12 +36,14 @@ Progress is `collected amount ÷ goal × 100`. The expected collected amount is 
 | Method | Path | Purpose |
 | --- | --- | --- |
 | `GET` | `/` | Campaign form and latest 10 calculations |
+| `GET` | `/about` | Student name, ID, variant and domain |
 | `POST` | `/calculate` | Validate the form, calculate progress, save it, and show the result |
 | `GET` | `/api/calculate?goalAmount=100000&collectedAmount=45000&startDate=2026-12-01&endDate=2026-12-31&today=2026-12-10` | Validate query values, save the calculation, and return JSON |
-| `GET` | `/api/history` | Return the saved calculation history as JSON |
+| `GET` | `/api/history?limit=20` | Return up to 20 history records as a JSON array, newest first; `limit` may be 1–100 and defaults to 20 |
+| `DELETE` | `/api/history` | Clear the saved calculation history and return 204 |
 | `GET` | `/api/history.csv` | Download the saved calculation history as CSV |
 
-Successful API responses contain `input`, `result`, and `calculatedAt`. Invalid values return HTTP 400 and a field-error map. A request body larger than 10 KB returns HTTP 413. Unknown paths return 404; a known path with an unsupported method returns 405 and an `Allow` header.
+Successful calculation responses contain `input`, `result`, and `calculatedAt`. Invalid calculation values or history limits return HTTP 400 with a `ValidationError` and a `details` field-error map. A request body larger than 10 KB returns HTTP 413. Unknown paths return 404; a known path with an unsupported method returns 405 and an `Allow` header.
 
 ## Data and identity
 

@@ -9,11 +9,12 @@ const { calculateCampaignProgress } = require('./lib/calculator');
 const { parseQuery, readBody, sendHtml, sendJson } = require('./lib/http-utils');
 const {
   currentDateInKazakhstan,
+  renderAboutPage,
   renderHomePage,
   renderMessagePage,
   renderResultPage,
 } = require('./lib/pages');
-const { appendHistory, ensureHistory, readHistory } = require('./lib/storage');
+const { appendHistory, clearHistory, ensureHistory, readHistory } = require('./lib/storage');
 const { validateCampaign } = require('./lib/validate');
 
 const stylePath = join(__dirname, 'public', 'style.css');
@@ -48,7 +49,7 @@ function historyAsCsv(history) {
 }
 
 function apiInputError(errors) {
-  return { error: 'Please correct the submitted values.', errors };
+  return { error: 'ValidationError', details: errors };
 }
 
 async function handleHome(_req, res, url) {
@@ -62,6 +63,10 @@ async function handleHome(_req, res, url) {
     return sendHtml(res, 200, renderResultPage(record, history));
   }
   return sendHtml(res, 200, await renderHomePage(history));
+}
+
+function handleAbout(_req, res) {
+  return sendHtml(res, 200, renderAboutPage());
 }
 
 async function handleCalculateForm(req, res) {
@@ -94,9 +99,31 @@ async function handleApiCalculate(_req, res, url) {
   });
 }
 
-async function handleApiHistory(_req, res) {
+async function handleApiHistory(_req, res, url) {
+  const rawLimit = url.searchParams.get('limit');
+  let limit = 20;
+  if (rawLimit !== null) {
+    if (!/^\d+$/.test(rawLimit)) {
+      return sendJson(res, 400, apiInputError({ limit: 'Limit must be an integer between 1 and 100' }));
+    }
+    limit = Number(rawLimit);
+    if (!Number.isSafeInteger(limit) || limit < 1 || limit > 100) {
+      return sendJson(res, 400, apiInputError({ limit: 'Limit must be an integer between 1 and 100' }));
+    }
+  }
+
   const history = await readHistory();
-  return sendJson(res, 200, { history });
+  const newestFirst = history
+    .slice()
+    .sort((left, right) => String(right.createdAt || '').localeCompare(String(left.createdAt || '')))
+    .slice(0, limit);
+  return sendJson(res, 200, newestFirst);
+}
+
+async function handleDeleteHistory(_req, res) {
+  await clearHistory();
+  res.writeHead(204, { 'X-Content-Type-Options': 'nosniff' });
+  res.end();
 }
 
 async function handleHistoryCsv(_req, res) {
@@ -120,9 +147,11 @@ async function handleStylesheet(_req, res) {
 
 const routes = new Map([
   ['GET /', handleHome],
+  ['GET /about', handleAbout],
   ['POST /calculate', handleCalculateForm],
   ['GET /api/calculate', handleApiCalculate],
   ['GET /api/history', handleApiHistory],
+  ['DELETE /api/history', handleDeleteHistory],
   ['GET /api/history.csv', handleHistoryCsv],
   ['GET /style.css', handleStylesheet],
 ]);
