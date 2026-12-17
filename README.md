@@ -55,9 +55,8 @@ Screenshots are stored in `screenshots/`:
 - `form-mobile.png` — 375-pixel-wide responsive preview
 - `result.png` — successful result
 - `validation-400.png` — invalid form submission
-- `api-response.png` — JSON response for `/api/calculate` in a browser
+- `API-postman.png` — JSON response for `/api/calculate` in a browser
 
-The API response screenshot was captured in Chrome. Replace it with a Postman capture if your instructor requires that specific client.
 
 ### Form
 
@@ -77,7 +76,7 @@ The API response screenshot was captured in Chrome. Replace it with a Postman ca
 
 ### API response
 
-![JSON response from the calculate endpoint](screenshots/api-response.png)
+![JSON response from the calculate endpoint](screenshots/API-postman.png)
 
 ## Decisions
 
