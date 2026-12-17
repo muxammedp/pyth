@@ -57,7 +57,7 @@ Screenshots are stored in `screenshots/`:
 - `form-mobile.png` — 375-pixel-wide responsive preview
 - `result.png` — successful result
 - `validation-400.png` — invalid form submission
-- `API-postman.png` — JSON response for `/api/calculate` in a browser
+- `API-postman.png` — JSON response for `/api/calculate` in postman
 
 
 ### Form
