@@ -6,7 +6,7 @@ This project calculates how a fundraising campaign is progressing toward its goa
 
 ## Requirements
 
-- Node.js 18 or later
+- Node.js 24.x (current course baseline)
 - No Express or body-parsing packages
 
 ## Install and run
