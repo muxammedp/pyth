@@ -1,9 +1,9 @@
 {
   "name": "wt2-23-mukhammed",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "WT2 A1 campaign progress calculator for variant 23",
-  "main": "server.js",
+  "description": "WT2 A2 charity campaigns and progress calculator, variant 23",
+  "main": "app.js",
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
@@ -12,6 +12,11 @@
   "engines": {
     "node": ">=24 <25"
   },
-  "dependencies": {},
-  "devDependencies": {}
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
+  }
 }

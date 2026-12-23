@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> · Campaign Progress</title>
+  <link rel="icon" href="/images/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/"><img src="/images/mark.svg" alt="" width="38" height="38">Campaign Progress</a>
+      <nav aria-label="Main">
+        <% for (const [url, label] of Object.entries({ '/': 'Home', '/campaigns': 'Campaigns', '/calculator': 'Calculator', '/about': 'About' })) { %>
+          <a href="<%= url %>" <% if (section === label) { %>aria-current="page"<% } %>><%= label %></a>
+        <% } %>
+      </nav>
+      <a class="button secondary new" href="/campaigns/new"><span aria-hidden="true">+</span> New campaign</a>
+    </div>
+  </header>
+  <main class="wrap">

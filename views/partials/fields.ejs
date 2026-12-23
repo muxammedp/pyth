@@ -1,0 +1,41 @@
+<% if (Object.keys(errors).length) { %>
+  <p role="alert" class="alert">Check the highlighted fields and try again.</p>
+<% } %>
+<div class="field-grid">
+  <% for (const [name, rule] of Object.entries(schema)) {
+    const value = values[name] ?? '';
+    const error = errors[name];
+  %>
+    <div class="field <%= ['title', 'today'].includes(name) ? 'wide' : '' %>">
+      <label for="<%= name %>"><%= rule.label %></label>
+      <% if (rule.type === 'enum') { %>
+        <select name="<%= name %>" id="<%= name %>" required
+                <% if (error) { %>aria-invalid="true" aria-describedby="<%= name %>-error"<% } %>>
+          <option value="">Choose <%= rule.label.toLowerCase() %></option>
+          <% if (value && !rule.options.includes(value)) { %>
+            <option value="" selected disabled><%= value %></option>
+          <% } %>
+          <% for (const option of rule.options) { %>
+            <option value="<%= option %>" <%= option === value ? 'selected' : '' %>><%= capitalize(option) %></option>
+          <% } %>
+        </select>
+      <% } else { %>
+        <input name="<%= name %>" id="<%= name %>" value="<%= value %>" required
+          <% if (rule.type === 'string') { %>
+            type="text" minlength="<%= rule.min %>" maxlength="<%= rule.max %>"
+          <% } else { %>
+            type="<%= rule.type %>" min="<%= rule.min %>" max="<%= rule.max %>"
+          <% } %>
+          <% if (rule.step) { %>step="<%= rule.step %>"<% } %>
+          <% if (error) { %>aria-invalid="true" aria-describedby="<%= name %>-error"<% } %>>
+      <% } %>
+      <% if (error) { %>
+        <small class="field-error" id="<%= name %>-error"><%= error %></small>
+      <% } else if (name === 'endDate') { %>
+        <small>Choose a day after the start date.</small>
+      <% } else if (name === 'today') { %>
+        <small>Defaults to today in Kazakhstan.</small>
+      <% } %>
+    </div>
+  <% } %>
+</div>

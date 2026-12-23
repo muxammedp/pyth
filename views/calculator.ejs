@@ -1,0 +1,16 @@
+<%- include('partials/header', { title: 'Calculator', section: 'Calculator' }) %>
+<section class="narrow">
+  <h1>Progress calculator</h1>
+  <p class="intro">Enter both amounts in the same currency to see how much you need to raise each day.</p>
+  <form method="post" action="/calculator" class="panel padded">
+    <%- include('partials/fields', { schema: calculatorSchema }) %>
+    <div class="actions"><button class="button">Calculate progress</button></div>
+  </form>
+  <details class="guide">
+    <summary>How are statuses calculated?</summary>
+    <p>On track means donations meet the target for the days elapsed. Behind means donations fall short of that target.</p>
+    <p>Completed means donations reached the goal. Ended means the campaign finished before it reached the goal.</p>
+  </details>
+  <%- include('partials/history') %>
+</section>
+<%- include('partials/footer') %>

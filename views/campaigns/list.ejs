@@ -1,0 +1,59 @@
+<%- include('../partials/header', { title: 'Campaigns', section: 'Campaigns' }) %>
+<% if (deleted) { %><p role="status" class="notice">Campaign deleted.</p><% } %>
+<h1>Campaigns</h1>
+<form class="filters" method="get" action="/campaigns">
+  <div class="field search">
+    <label for="q">Search</label>
+    <input type="search" id="q" name="q" placeholder="Find a campaign" maxlength="<%= listSchema.q.max %>" value="<%= filters.q || '' %>">
+  </div>
+  <% for (const key of ['category', 'status']) { %>
+    <div class="field">
+      <label for="<%= key %>"><%= listSchema[key].label %></label>
+      <select id="<%= key %>" name="<%= key %>">
+        <option value=""><%= key === 'category' ? 'All categories' : 'All statuses' %></option>
+        <% for (const option of listSchema[key].options) { %>
+          <option value="<%= option %>" <%= filters[key] === option ? 'selected' : '' %>><%= capitalize(option) %></option>
+        <% } %>
+      </select>
+    </div>
+  <% } %>
+  <div class="field">
+    <label for="sort">Sort by</label>
+    <select id="sort" name="sort">
+      <% for (const [key, label] of Object.entries(sortFields)) { %>
+        <option value="<%= key %>" <%= filters.sort === key ? 'selected' : '' %>><%= label %></option>
+      <% } %>
+    </select>
+  </div>
+  <div class="field">
+    <label for="order">Order</label>
+    <select id="order" name="order">
+      <option value="asc" <%= filters.order === 'asc' ? 'selected' : '' %>>Ascending</option>
+      <option value="desc" <%= filters.order === 'desc' ? 'selected' : '' %>>Descending</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="limit">Per page</label>
+    <input id="limit" name="limit" type="number" required min="<%= listSchema.limit.min %>" max="<%= listSchema.limit.max %>" value="<%= filters.limit %>">
+  </div>
+  <button class="button">Apply</button>
+  <a class="text-link" href="/campaigns">Reset</a>
+</form>
+<div class="panel">
+  <% if (campaigns.length) { %>
+    <%- include('../partials/campaigns') %>
+  <% } else { %>
+    <div class="empty">
+      <h2>No campaigns on this page</h2>
+      <a href="/campaigns">Show all campaigns</a>
+    </div>
+  <% } %>
+  <div class="pager">
+    <span><%= total %> <%= total === 1 ? 'campaign' : 'campaigns' %> &nbsp; · &nbsp; Page <%= filters.page %></span>
+    <div>
+      <% if (previous) { %><a href="<%= previous %>" rel="prev">← Previous</a><% } %>
+      <% if (next) { %><a href="<%= next %>" rel="next">Next →</a><% } %>
+    </div>
+  </div>
+</div>
+<%- include('../partials/footer') %>

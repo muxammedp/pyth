@@ -1,0 +1,22 @@
+<section id="recent-calculations">
+  <div class="section-head">
+    <h2>Latest calculations</h2>
+    <a class="text-link" href="/api/history.csv" download>Download CSV</a>
+  </div>
+  <% if (recent.length) { %>
+    <div class="panel">
+      <% for (const entry of recent) { %>
+        <a class="history-row" href="/calculator?historyId=<%= entry.id %>">
+          <span>
+            <strong><%= amount(entry.input.collectedAmount) %> of <%= amount(entry.input.goalAmount) %></strong>
+            <small><%= date(entry.input.today) %></small>
+          </span>
+          <span><%= entry.result.progressPercent.toFixed(1) %>%</span>
+          <span class="badge <%= entry.result.status.replace(' ', '-') %>"><%= capitalize(entry.result.status) %></span>
+        </a>
+      <% } %>
+    </div>
+  <% } else { %>
+    <p>No saved calculations yet.</p>
+  <% } %>
+</section>

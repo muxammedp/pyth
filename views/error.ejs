@@ -1,0 +1,15 @@
+<%- include('partials/header', { title, section: '' }) %>
+<section class="narrow error-page">
+  <div class="error-code"><%= status %></div>
+  <h1><%= status === 404 ? 'Page not found' : title %></h1>
+  <p class="intro"><%= message %></p>
+  <% if (status === 404) { %><p>Check the link or browse the campaign list.</p><% } %>
+  <% for (const error of Object.values(errors)) { %>
+    <p class="field-error"><%= error %></p>
+  <% } %>
+  <div class="actions">
+    <a class="button" href="/campaigns">Browse campaigns</a>
+    <a class="text-link" href="/">Back home</a>
+  </div>
+</section>
+<%- include('partials/footer') %>

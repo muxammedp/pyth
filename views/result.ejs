@@ -1,0 +1,27 @@
+<%- include('partials/header', { title: 'Calculation result', section: 'Calculator' }) %>
+<% const { input, result } = record; %>
+<section class="narrow">
+  <% if (saved) { %><p class="notice" role="status">Calculation saved.</p><% } %>
+  <div class="panel padded">
+    <div class="details-head">
+      <h1>Campaign progress</h1>
+      <span class="badge <%= result.status.replace(' ', '-') %>"><%= capitalize(result.status) %></span>
+    </div>
+    <progress value="<%= Math.min(100, result.progressPercent) %>" max="100" aria-label="Goal reached"></progress>
+    <dl class="facts">
+      <div><dt>Goal reached</dt><dd><%= result.progressPercent.toFixed(1) %>%</dd></div>
+      <div><dt>Days left</dt><dd><%= result.daysLeft %></dd></div>
+      <div><dt>Needed each day</dt><dd><%= result.requiredDailyAmount === null ? 'Campaign ended' : amount(result.requiredDailyAmount) %></dd></div>
+      <div><dt>Collected / Goal</dt><dd><%= amount(input.collectedAmount) %> / <%= amount(input.goalAmount) %></dd></div>
+      <div><dt>Campaign dates</dt><dd><%= date(input.startDate) %> – <%= date(input.endDate) %></dd></div>
+      <div><dt>Evaluated on</dt><dd><%= date(input.today) %></dd></div>
+      <div class="wide"><dt>Calculation ID</dt><dd><code><%= record.id %></code></dd></div>
+    </dl>
+    <div class="actions">
+      <a class="button" href="/calculator">Calculate again</a>
+      <a class="text-link" href="#recent-calculations">Latest 10 calculations</a>
+    </div>
+  </div>
+  <%- include('partials/history') %>
+</section>
+<%- include('partials/footer') %>

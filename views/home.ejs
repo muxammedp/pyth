@@ -1,0 +1,26 @@
+<%- include('partials/header', { title: 'Home', section: 'Home' }) %>
+<section class="hero <%= campaigns.length ? '' : 'quiet' %>">
+  <div>
+    <h1>Charity campaigns<br><em>&amp; volunteering</em></h1>
+    <p>Check which fundraisers close first and work out how much to collect each day.</p>
+    <div class="actions">
+      <a class="button" href="/campaigns">Browse campaigns <span aria-hidden="true">→</span></a>
+      <a class="text-link" href="/calculator">Open calculator</a>
+    </div>
+  </div>
+  <% if (campaigns.length) { %>
+    <%- include('partials/deadline', { campaign: campaigns[0] }) %>
+  <% } %>
+</section>
+<section>
+  <div class="section-head">
+    <h2>Active campaigns</h2>
+    <a class="text-link" href="/campaigns?status=active">View all <%= total %> →</a>
+  </div>
+  <% if (campaigns.length) { %>
+    <%- include('partials/campaigns') %>
+  <% } else { %>
+    <p>No active campaigns yet. <a href="/campaigns/new">Create a campaign</a></p>
+  <% } %>
+</section>
+<%- include('partials/footer') %>

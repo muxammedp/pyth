@@ -1,0 +1,15 @@
+<%- include('partials/header', { title: 'About', section: 'About' }) %>
+<section class="narrow">
+  <h1>About this project</h1>
+  <p class="intro">Campaign Progress helps volunteers manage fundraising goals and check whether donations are on track.</p>
+  <div class="panel padded">
+    <dl class="facts">
+      <div><dt>Student</dt><dd><%= student.name %></dd></div>
+      <div><dt>Student ID</dt><dd><%= student.id %></dd></div>
+      <div><dt>Course</dt><dd>Web Technologies 2</dd></div>
+      <div><dt>Variant</dt><dd>23</dd></div>
+      <div class="wide"><dt>Domain</dt><dd>Charity Campaigns and Volunteering</dd></div>
+    </dl>
+  </div>
+</section>
+<%- include('partials/footer') %>

@@ -1,0 +1,29 @@
+<%- include('../partials/header', { title: campaign.title, section: 'Campaigns' }) %>
+<section class="narrow">
+  <a class="back" href="/campaigns">← All campaigns</a>
+  <% if (message) { %><p role="status" class="notice"><%= message %></p><% } %>
+  <div class="panel padded">
+    <div class="details-head">
+      <span><%= capitalize(campaign.category) %></span>
+      <span class="badge <%= campaign.status %>"><%= capitalize(campaign.status) %></span>
+    </div>
+    <h1><%= campaign.title %></h1>
+    <dl class="facts">
+      <div class="wide highlight"><dt>Fundraising goal</dt><dd><%= amount(campaign.goalAmount) %> <%= campaign.currency %></dd></div>
+      <div><dt>Start date</dt><dd><%= date(campaign.startDate) %></dd></div>
+      <div><dt>End date</dt><dd><%= date(campaign.endDate) %></dd></div>
+      <div><dt>Created</dt><dd><%= date(campaign.createdAt) %></dd></div>
+      <div><dt>Last updated</dt><dd><%= date(campaign.updatedAt) %></dd></div>
+      <div class="wide"><dt>Campaign ID</dt><dd><code><%= campaign.id %></code></dd></div>
+    </dl>
+    <div class="actions">
+      <a class="button" href="/calculator?campaignId=<%= campaign.id %>">Calculate progress</a>
+      <a class="button secondary" href="/campaigns/<%= campaign.id %>/edit">Edit campaign</a>
+      <form class="delete" method="post" action="/campaigns/<%= campaign.id %>/delete"
+            onsubmit="return confirm('Delete this campaign? This action cannot be undone.')">
+        <button class="danger" type="submit">Delete</button>
+      </form>
+    </div>
+  </div>
+</section>
+<%- include('../partials/footer') %>
