@@ -1,0 +1,24 @@
+<%- include('partials/header', { title: 'Home', section: 'Home' }) %>
+<section class="hero">
+  <div>
+    <h1>Charity campaigns<br>&amp; volunteering</h1>
+    <p>Organize local fundraisers, track deadlines and calculate how much to raise each day.</p>
+    <div class="actions">
+      <a class="button" href="/campaigns">Browse campaigns <span aria-hidden="true">→</span></a>
+      <a class="text-link" href="/calculator">Open calculator</a>
+    </div>
+  </div>
+  <img src="/images/garden.svg" alt="">
+</section>
+<section>
+  <div class="section-head">
+    <h2>Active campaigns</h2>
+    <a class="text-link" href="/campaigns?status=active">View all (<%= total %>) →</a>
+  </div>
+  <% if (campaigns.length) { %>
+    <div class="panel"><%- include('partials/campaigns') %></div>
+  <% } else { %>
+    <p>No active campaigns yet. <a href="/campaigns/new">Create a campaign</a></p>
+  <% } %>
+</section>
+<%- include('partials/footer') %>
