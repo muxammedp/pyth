@@ -4,10 +4,7 @@
   <% if (message) { %><p role="status" class="notice"><%= message %></p><% } %>
   <div class="panel padded">
     <div class="details-head">
-      <span class="identity">
-        <%- include('../partials/icon', { category: campaign.category }) %>
-        <%= capitalize(campaign.category) %>
-      </span>
+      <span><%= capitalize(campaign.category) %></span>
       <span class="badge <%= campaign.status %>"><%= capitalize(campaign.status) %></span>
     </div>
     <h1><%= campaign.title %></h1>

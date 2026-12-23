@@ -1,0 +1,21 @@
+<% const [year, month, day] = campaign.endDate.split('-').map(Number);
+   const first = new Date(Date.UTC(year, month - 1, 1));
+   const monthName = first.toLocaleString('en', { month: 'long', timeZone: 'UTC' });
+   const offset = (first.getUTCDay() + 6) % 7;
+   const last = new Date(Date.UTC(year, month, 0)).getUTCDate(); %>
+<a class="deadline" href="/campaigns/<%= campaign.id %>">
+  <div class="calendar" aria-hidden="true">
+    <div class="month"><span><%= monthName %></span> <span><%= year %></span></div>
+    <div class="days">
+      <% for (const name of ['M', 'T', 'W', 'T', 'F', 'S', 'S']) { %><b><%= name %></b><% } %>
+      <% for (let i = 0; i < offset; i++) { %><span></span><% } %>
+      <% for (let i = 1; i <= last; i++) { %>
+        <span class="<%= i === day ? 'marked' : '' %>"><%= i %></span>
+      <% } %>
+    </div>
+  </div>
+  <div class="deadline-caption">
+    <span>First deadline · <time datetime="<%= campaign.endDate %>"><%= date(campaign.endDate) %></time></span>
+    <strong><%= campaign.title %>&nbsp;↗</strong>
+  </div>
+</a>

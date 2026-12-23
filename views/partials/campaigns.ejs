@@ -1,17 +1,15 @@
 <div class="campaign-list">
   <div class="row column-head" aria-hidden="true">
-    <span>Campaign</span><span>Fundraising goal</span><span>End date</span><span>Status</span>
+    <span>Campaign</span><span>Category</span><span class="goal">Fundraising goal</span><span>End date</span><span>Status</span>
   </div>
   <% for (const campaign of campaigns) { %>
     <a class="row campaign" href="/campaigns/<%= campaign.id %>">
-      <span class="identity">
-        <%- include('icon', { category: campaign.category }) %>
-        <span><strong><%= campaign.title %></strong><small><%= capitalize(campaign.category) %></small></span>
-      </span>
+      <strong class="identity"><%= campaign.title %></strong>
+      <span class="category"><%= capitalize(campaign.category) %></span>
       <span class="goal"><%= amount(campaign.goalAmount) %> <%= campaign.currency %></span>
       <span class="end-date"><span class="mobile">Ends </span><%= date(campaign.endDate) %></span>
       <span class="badge <%= campaign.status %>"><%= capitalize(campaign.status) %></span>
-      <span class="chevron" aria-hidden="true">›</span>
+      <span class="chevron" aria-hidden="true">↗</span>
     </a>
   <% } %>
 </div>
