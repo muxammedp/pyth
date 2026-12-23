@@ -1,89 +1,107 @@
-# Campaign Progress Calculator
+# Campaign Progress
 
-WT2 Assignment 1, **variant 23: Charity Campaigns and Volunteering**
+Web Technologies 2 · Assignment 2 · **Variant 23 — Charity Campaigns and Volunteering**
 
-This project calculates how a fundraising campaign is progressing toward its goal. It uses Node.js' built-in `http` module and has no runtime dependencies.
+Zhuman Mukhammed · Student ID 250485
 
-## Requirements
+Volunteers can manage fundraisers and check daily targets. The home page shows the first deadline among active campaigns. Open a campaign and select **Calculate progress** to copy its goal and dates into the A1 calculator.
 
-- Node.js 24.x (current course baseline)
-- No Express or body-parsing packages
+[Desktop view](screenshots/home.png) · [Mobile view](screenshots/home-mobile.png)
 
-## Install and run
+## Run locally
 
-```bash
-npm install
+Use Node.js 24.x and npm. From the project folder, run
+
+```sh
+npm ci
 npm test
 npm start
 ```
 
-Open <http://localhost:3000>. To choose another port, set `PORT` before starting the server. `.env.example` documents the only variable; the project does not load `.env` files or use a runtime environment package.
+Open <http://localhost:3000>. Use `npm run dev` for automatic restarts during development. Express 5 and EJS are the runtime dependencies. The tests use Node's test runner and Supertest with a temporary data directory.
 
-For development with automatic restart:
-
-```bash
-npm run dev
-```
-
-## Inputs and rules
-
-The calculator receives a positive goal, a non-negative collected amount, campaign start and end dates, and an evaluation date. Both amounts use the same currency and unit and allow at most two decimal places. Dates are limited to 1900–2100, and the end date must be after the start date. The form defaults the evaluation date to the current date in Kazakhstan.
-
-Progress is `collected amount ÷ goal × 100`. The expected collected amount is proportional to elapsed calendar days. A campaign is **on track** when the amount collected meets that expected amount, **behind** when it does not, **completed** when the goal is reached, and **ended** when the end date has passed without reaching the goal. The end date is the final campaign day: any remaining amount is needed that day. After the campaign ends, the required daily amount is unavailable and the API returns `null`. Amount and percentage values are rounded only for display.
-
-## Endpoints
-
-| Method | Path | Purpose |
+| Environment variable | Default | Purpose |
 | --- | --- | --- |
-| `GET` | `/` | Campaign form and latest 10 calculations |
-| `GET` | `/about` | Student name, ID, variant and domain |
-| `POST` | `/calculate` | Validate the form, calculate progress, save it, and show the result |
-| `GET` | `/api/calculate?goalAmount=100000&collectedAmount=45000&startDate=2026-12-01&endDate=2026-12-31&today=2026-12-10` | Validate query values, save the calculation, and return JSON |
-| `GET` | `/api/history?limit=20` | Return up to 20 history records as a JSON array, newest first; `limit` may be 1–100 and defaults to 20 |
-| `DELETE` | `/api/history` | Clear the saved calculation history and return 204 |
-| `GET` | `/api/history.csv` | Download the saved calculation history as CSV |
+| `PORT` | `3000` | HTTP port |
+| `DATA_DIR` | project `data/` directory | Folder for campaigns and calculation history |
 
-Successful calculation responses contain `input`, `result`, and `calculatedAt`. Invalid calculation values or history limits return HTTP 400 with a `ValidationError` and a `details` field-error map. A request body larger than 10 KB returns HTTP 413. Unknown paths return 404; a known path with an unsupported method returns 405 and an `Allow` header.
+Both settings are optional. Set them in the shell before starting the server. The example file lists them, and the app runs without a local environment file.
 
-## Data and identity
+## Pages
 
-Calculations are saved in `data/history.json` as records with an ID, input, result, and creation time. Writes are serialized through a promise queue so concurrent requests do not overwrite each other's history. The initial sample record identifies **Zhuman Mukhammed, student ID 250485**, as required by the course brief. The same name and ID appear in every HTML page footer.
+| Method | Path | Result | Errors |
+| --- | --- | --- | --- |
+| GET | `/` | Active fundraisers and the first deadline | |
+| GET | `/campaigns` | Search, filter, sort and page through campaigns | 400 |
+| GET | `/campaigns/new` | New campaign form | |
+| POST | `/campaigns` | 303 to the created campaign | 400 |
+| GET | `/campaigns/:id` | Campaign details | 404 |
+| GET | `/campaigns/:id/edit` | Form with saved values | 404 |
+| POST | `/campaigns/:id` | 303 to the updated campaign | 400, 404 |
+| POST | `/campaigns/:id/delete` | Browser confirmation, then 303 to the list | 404 |
+| GET | `/calculator` | A1 form, a saved result by `historyId`, or a form filled from `campaignId` | 400, 404 |
+| POST | `/calculator` | Save a result and redirect with 303 | 400 |
+| POST | `/calculate` | Original A1 form endpoint, returns the result with 200 | 400 |
+| GET | `/about` | Student and course details | |
 
-## Screenshots
+GET pages return 200 on success. A failed form keeps its values and shows errors next to the fields. Successful redirects use a short confirmation message. Request bodies over 10 KB return 413.
 
-Screenshots are stored in `screenshots/`:
+## API
 
-- `form.png` — calculator form
-- `form-mobile.png` — 375-pixel-wide responsive preview
-- `result.png` — successful result
-- `validation-400.png` — invalid form submission
-- `API-postman.png` — JSON response for `/api/calculate` in postman
+| Method | Path | Result | Errors |
+| --- | --- | --- | --- |
+| GET | `/api/campaigns` | 200, matching campaigns as a JSON array | 400 |
+| GET | `/api/campaigns/:id` | 200, a single campaign | 404 |
+| GET | `/api/calculate` | 200, input, progress result and calculation time | 400 |
+| GET | `/api/history` | 200, newest first, optional `limit` from 1 to 100, default 20 | 400 |
+| DELETE | `/api/history` | 204, clear calculation history | |
+| GET | `/api/history.csv` | 200, download all saved calculations | |
 
+The campaign API is read-only. Both list routes accept the same filters.
 
-### Form
+- `q` searches the title, category, status and currency without matching case.
+- `category` accepts animals, community, education, environment or health. `status` accepts planned, active or completed.
+- `sort` accepts title, goalAmount, startDate, endDate or createdAt. The default is title in ascending order. Use `order=asc` or `order=desc`.
+- `page` starts at 1. `limit` accepts 1–100. HTML shows six per page by default. The API returns all matches unless pagination is requested.
 
-![Campaign calculator form](screenshots/form.png)
+[Example filtered list](http://localhost:3000/campaigns?category=education&status=active&sort=goalAmount&order=desc) · [Example calculation](http://localhost:3000/api/calculate?goalAmount=100000&collectedAmount=45000&startDate=2026-12-01&endDate=2026-12-31&today=2026-12-10)
 
-### 375-pixel layout
+## Business rule
 
-![Campaign calculator at mobile width](screenshots/form-mobile.png)
+The end date must be later than the start date. The campaign service checks this on both create and update. For example, if both dates are 10 February 2027, the server returns 400 and leaves the JSON file unchanged.
 
-### Successful result
+A campaign has a title, category, goal, currency (KZT, USD or EUR), dates and status. The server adds a UUID and creation and update times. The 12 examples in `data/campaigns.json` include the AITU reading club with the student's name and ID.
 
-![Campaign progress result](screenshots/result.png)
+## A1 calculator
 
-### Invalid submission
+Progress equals the amount collected divided by the goal, multiplied by 100. The expected amount grows in proportion to the elapsed days. A result is **on track** when it meets this target, **behind** when it falls short, **completed** when it reaches the goal, and **ended** after the deadline if the goal was missed. On the final day the full remaining amount is due. After an unsuccessful campaign ends, the daily target is `null`.
 
-![HTTP 400 form validation response](screenshots/validation-400.png)
-
-### API response
-
-![JSON response from the calculate endpoint](screenshots/API-postman.png)
+Calculations use one currency and are saved in `data/history.json`. They do not change the campaign's status. Only the displayed values are rounded.
 
 ## Decisions
 
-The application uses CommonJS consistently and the built-in `http` server so request parsing, routing, response headers, and status codes remain visible. Validation is separate from the pure calculator, which lets the formula be tested without file or network access. Campaign progress compares the collected total with a straight-line target based on elapsed calendar days; this makes the status rule deterministic and easy to explain. History writes use a promise queue, while the calculator rounds only values shown in the HTML page.
+The app uses CommonJS and exports the Express app separately so tests can import it without starting the main server. HTML and JSON routes share controllers and services, so both apply the same search and business rules. Each repository queues file changes and replaces the JSON file after the write finishes, which protects concurrent updates in a single server process. EJS reads the same field definitions as the validator to keep form limits consistent. The home calendar uses the earliest active end date and collapses to a single date on phones.
 
-## Git and submission
+## Screenshots
 
-The intended assignment branch is `a1` and the final tag is `a1-final`. The local project should be pushed to the student's course repository, merged through a pull request, and submitted to the LMS with the repository link and a ZIP that excludes `node_modules/`. The required live defense is separate from this code deliverable.
+### Filtered list
+
+![Active education campaigns sorted by goal](screenshots/campaigns-filtered.png)
+
+### Form errors
+
+![The end date is earlier than the start date](screenshots/campaign-errors.png)
+
+### Campaign details
+
+![A mobile library fundraiser](screenshots/campaign-details.png)
+
+### Missing campaign
+
+![404 page](screenshots/campaign-404.png)
+
+### Escaped title
+
+The browser test created a campaign called `<script>alert(1)</script>`. Chromium displayed the title as text and showed no alert. EJS uses `<%= %>` for field values and reserves `<%- %>` for partials.
+
+![The script appears as text in the title](screenshots/campaign-escaped.png)
