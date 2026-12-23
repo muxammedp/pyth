@@ -1,7 +1,7 @@
 'use strict';
 
 const jsonStore = require('./json-store');
-const store = jsonStore('campaigns.json');
+const store = jsonStore('campaigns.json', { seed: true });
 
 async function findById(id) {
   const campaigns = await store.read();

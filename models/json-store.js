@@ -1,15 +1,29 @@
 'use strict';
 
-const { mkdir, readFile, rename, writeFile } = require('node:fs/promises');
+const { constants, copyFile, mkdir, readFile, rename, writeFile } = require('node:fs/promises');
 const { join } = require('node:path');
 
 const directory = process.env.DATA_DIR || join(__dirname, '..', 'data');
 
-function jsonStore(filename) {
+function jsonStore(filename, { seed = false } = {}) {
   const file = join(directory, filename);
   let pending = Promise.resolve();
+  let initializing;
+
+  async function copySeed() {
+    await mkdir(directory, { recursive: true });
+    try {
+      await copyFile(join(__dirname, '..', 'seeds', filename), file, constants.COPYFILE_EXCL);
+    } catch (error) {
+      if (error.code !== 'EEXIST') throw error;
+    }
+  }
 
   async function read() {
+    if (seed) {
+      initializing ??= copySeed();
+      await initializing;
+    }
     try {
       const records = JSON.parse(await readFile(file, 'utf8'));
       if (!Array.isArray(records)) throw new Error(filename + ' must contain an array');

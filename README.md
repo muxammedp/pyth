@@ -70,7 +70,9 @@ The campaign API is read-only. Both list routes accept the same filters.
 
 The end date must be later than the start date. The campaign service checks this on both create and update. For example, if both dates are 10 February 2027, the server returns 400 and leaves the JSON file unchanged.
 
-A campaign has a title, category, goal, currency (KZT, USD or EUR), dates and status. The server adds a UUID and creation and update times. The 12 examples in `data/campaigns.json` include the AITU reading club with the student's name and ID.
+A campaign has a title, category, goal, currency (KZT, USD or EUR), dates and status. The server adds a UUID and creation and update times. The 12 examples in `seeds/campaigns.json` include the AITU reading club with the student's name and ID.
+
+Git ignores the local `data/` folder. On the first campaign request, the app copies the examples to `data/campaigns.json` if the file is missing. Existing campaigns stay intact, and a fresh copy starts with an empty calculation history.
 
 ## A1 calculator
 
